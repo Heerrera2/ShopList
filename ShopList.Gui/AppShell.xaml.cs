@@ -5,6 +5,7 @@
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute("itemdelails", typeof("itemdetails");
         }
     }
 }

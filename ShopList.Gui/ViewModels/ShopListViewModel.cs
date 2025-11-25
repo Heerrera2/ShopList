@@ -1,54 +1,48 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ShopList.Gui.Models;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ShopList.Gui.ViewModels
 {
-    public partial class ShopListViewModel : ObservableObject
+    public partial class ItemDetailsViewModel : ObservableObject
     {
-        public ObservableCollection<ShopListItem> Items { get; }
+        [ObservableProperty]
+        private string _nombre = string.Empty;
+        [ObservableProperty]
+        private int _cantidad = 1;
+        private readonly Action<ShopListItem> _returnDataCallback;
 
-        public ShopListViewModel()
+        public ItemDetailsViewModel(Action<ShopListItem> returnDataCallback)
         {
-            Items = new ObservableCollection<ShopListItem>();
-            CargarDatos();
+            _returnDataCallback = returnDataCallback;
         }
 
-        private void CargarDatos()
+        [RelayCommand]
+        public async Task Guardar()
         {
-            Items.Add(new ShopListItem
+            if (!string.IsNullOrEmpty(this.Nombre)
+                && this.Cantidad >= 1)
             {
-                Id = 1,
-                Nombre = "Leche",
-                Cantidad = 2,
-                Comprado = false,
-            });
-            Items.Add(new ShopListItem
+
+            }
+            var item = new ShopListItem()
             {
-                Id = 2,
-                Nombre = "Pan de caja",
-                Cantidad = 1,
+                Nombre = this.Nombre,
+                Cantidad = this.Cantidad,
                 Comprado = false,
-            });
-            Items.Add(new ShopListItem
-            {
-                Id = 3,
-                Nombre = "Huevos",
-                Cantidad = 12,
-                Comprado = false,
-            });
+
+            };
+            _returnDataCallback(item);
+
+            //Shell.Current.GoToAsync("..");
+            _returnDataCallback(item);
+            await Shell.Current.Navigation.PopAsync();
         }
-            RelayCommand[]
-           public void AddItem()
-           {
-            Shell.Current.GoToAsync("itemdetails");
-           }
+        [RelayCommand]
+        public async Task Cancelar()
+        {
+            //await Shell.Current.GoToAsync("..");
+            await Shell.Current.Navigation.PopAsync();
+        }
     }
-
 }

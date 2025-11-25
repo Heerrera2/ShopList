@@ -1,10 +1,18 @@
+using ShopList.Gui.Models;
+using ShopList.Gui.ViewModels;
+
 namespace ShopList.Gui.Views;
+
 
 public partial class ItemDetailsPage : ContentPage
 {
-    public ItemDetailsPage()
+
+    public ItemDetailsPage(
+        Action<ShopListItem> returnDataCallback
+        )
     {
         InitializeComponent();
-        BindingContext = new ViewModels.ItemDetailsViewModel();
+        BindingContext =
+            new ItemDetailsViewModel(returnDataCallback);
     }
 }
